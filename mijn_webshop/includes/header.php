@@ -10,5 +10,6 @@
 <body>
     <!-- header -->
     <div class="header">
+        <a class="back" href="index.php">HOME</a>
         <h1>FrisFruit - koop frisdrank</h1>
     </div>

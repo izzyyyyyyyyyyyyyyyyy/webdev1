@@ -4,9 +4,10 @@
     position: sticky;
     overflow: hidden;
     top: 0;
-    justify-content: center;
     align-items: center;
-    height: 70px;
+    height: 50px;
+    gap: 350px;
+    padding: 10px;
 }
 
 .products {
@@ -20,9 +21,9 @@
     border: 3px solid rgb(255, 238, 0);
     border-width: 3px;
     border-radius: 3%;
-    flex-direction: column;
     width: 350px;
-    height: 480px;
+    height: 530px;
+    flex-direction: column;
     align-items: center;
     margin: 10px;
     background-color: aliceblue;
@@ -43,21 +44,46 @@
     background-color: rgb(255, 145, 216);
     text-shadow: rgb(255, 230, 0) 2px 2px;
 }
-.background {
-    background-color: coral;
-    height: 900px;
-}
 
-.details {
+.detail {
     display: flex;
-    background-color: bisque;
-    width: 600px;
-    gap: 12px;
-    padding: 12px;
-    border: 2px solid black;
+    flex-direction: row;
+    padding: 10px;
+    background-color: rgb(255, 182, 86);
+    margin: 10px;
+    gap: 10px;
+    height: 500px;
 }
 
+.detail > img {
+    width: 250px;
+    height: 500px;
+}
 
-.text > p {
-    margin-top: -20px;
+.back {
+    background-color: crimson;
+    text-align: center;
+    font-size: xx-large;
+    width: 200px;
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+    text-shadow: rgb(255, 0, 255) 2px 2px;
+    border: 3px solid rgb(255, 101, 132);
+}
+
+.back:hover {
+    background-color: rgb(162, 255, 0);
+    text-shadow: rgb(255, 230, 0) 2px 2px;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    padding-left: 20px;
+    background-color: aliceblue;
+    width: 300px;
+}
+
+.info > h2 {
+    font-size: xx-large;
 }

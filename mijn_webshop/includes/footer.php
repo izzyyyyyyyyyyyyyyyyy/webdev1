@@ -1,3 +1,3 @@
-<div>="footer">&copy; <?php echo date("Y"); ?> SneakerSpot</div>
+&copy; <?php echo date("Y"); ?> FrisFruit</div>
 </body>
 </html>
