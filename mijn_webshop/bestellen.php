@@ -1,19 +1,37 @@
 <?php
 include "includes/db.php";
-// Welk product wordt besteld? bestellen.php?id=1
-$id = $_GET['id'] ?? 0;
+
+$id = (int) ($_GET['id'] ?? 0);
 $stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
 $stmt->execute([$id]);
 $product = $stmt->fetch();
+
+if (!$product) {
+    die("Product niet gevonden.");
+}
 ?>
 <?php include "includes/header.php"; ?>
-<h2>Bestellen: <?php echo $product['naam']; ?></h2>
+<div class="bestel">
+    <h2>Bestellen: <?php echo htmlspecialchars($product['naam']); ?></h2>
+    <img src="images/<?php echo $product['afbeelding']; ?>" alt="<?php echo $product['naam']; ?>" width="200px" height="350px">
 <form action="bedankt.php" method="post" class="formulier">
-    <label for="fname">First name:</label><br>
-    <input type="text" id="fname" name="fname"><br>
-    <label for="lname">Last name:</label><br>
-    <input type="text" id="lname" name="lname">
-    <label
+    <input type="hidden" name="product_id" value="<?php echo (int) $product['id']; ?>">
+    <div class="row1">
+        <label for="voornaam">Voornaam:</label><br>
+        <input required type="text" id="voornaam" name="voornaam"><br>
+
+        <label for="achternaam">Achternaam:</label><br>
+        <input required type="text" id="achternaam" name="achternaam"><br>
+
+    </div>
+    <div class="row2">
+        <label for="email">Email:</label><br>
+        <input required type="email" id="email" name="email"><br>
+
+        <label for="aantal">Aantal:</label><br>
+        <input required type="number" id="aantal" name="aantal" min="1" max="100"><br>
+    </div>
+    <input type="submit" value="bestelling plaatsen" class="knop">
 </form>
-<input type="hidden" name="product_id" value="<?php echo$product['id']; ?>">
+</div>
 <?php include "includes/footer.php"; ?>
